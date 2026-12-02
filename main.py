@@ -91,12 +91,20 @@ if __name__ == "__main__":
         type=str,
         help="Path to model file to use. Default: Most recent model in the data/model dir (based on model name).",
     )
+    parser.add_argument(
+        "-am",
+        "--add_manual",
+        action="store_true",
+        help="Wheteher to use manual lines (besides those going through Germany, which are always added). Specifically"
+        "designed to work for 2022 data.",
+    )
 
     args = parser.parse_args()
     config.VERBOSE = args.verbose
     config.GEOJSON = args.geojson
     config.USE_CACHE = args.use_cache
     config.MISSING_CONSUMER_SUBS = args.missing_consumer_subs
+    config.ADD_MANUAL = args.add_manual
 
     config.MODEL_PATH = get_model_path(args.model)
 
