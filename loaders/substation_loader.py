@@ -84,6 +84,9 @@ def merge_consumer_substations(subs: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
         assert isinstance(relevant_elwog_subs, gpd.GeoDataFrame)
 
         relevant_subs = potential_subs[potential_subs.operator_area == operator_area]
+        if relevant_subs.empty:
+            # Allow subs from other areas if no subs available
+            relevant_subs = potential_subs
 
         closest_subs = pd.concat(
             (
