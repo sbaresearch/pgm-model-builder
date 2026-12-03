@@ -43,6 +43,7 @@ def build_model():
     vprint("Connecting power generators to closest substation")
     generators = connect_generator_to_substation(generators, substations)
 
+    vprint("Connecting consumers to closest substation")
     consumers = connect_consumer_to_substation(consumers, substations)
 
     vprint("Finding import/export substations")

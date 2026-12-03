@@ -12,6 +12,6 @@ def _get_lines_from_file() -> gpd.GeoDataFrame:
 
     # NAs can get turned into a string "<NA>" when saving a geopkg
     lines_gdf.loc[lines_gdf[lines_gdf.circuits == "<NA>"].index, "circuits"] = None
-    lines_gdf = lines_gdf.astype({"circuits": "Int8"})
+    lines_gdf = lines_gdf.astype({"circuits": "Int8", "substation_1": int, "substation_2": int})
 
     return lines_gdf

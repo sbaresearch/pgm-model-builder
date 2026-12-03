@@ -43,13 +43,16 @@ class GeoJsonExporter:
         self._reorder_con_columns()
 
         # Prepare generators
-        self._add_gen_color()
-        self._change_gen_unit()
-        self.gen_sub_connections = self._create_gen_sub_connections()
-        self._reorder_gen_columns()
+        if not self.gens.empty:
+            self._add_gen_color()
+            self._change_gen_unit()
+            self.gen_sub_connections = self._create_gen_sub_connections()
+            self._reorder_gen_columns()
 
     def export(self):
-        if not hasattr(self, "gen_sub_connections") or not hasattr(self, "con_sub_connections"):
+        if not hasattr(self, "con_sub_connections") or (
+            not hasattr(self, "gen_sub_connections") and not self.gens.empty
+        ):
             vprint("Could not find consumer/generator to substation connection dataframe. Creating these...")
             self.prepare_for_export()
 
@@ -59,8 +62,10 @@ class GeoJsonExporter:
             self.subs.to_file(f"{dir}/substations.geojson", driver="GeoJSON")
             self.cons.to_file(f"{dir}/consumers.geojson", driver="GeoJSON")
             self.con_sub_connections.to_file(f"{dir}/con_to_sub.geojson", driver="GeoJSON")
-            self.gens.to_file(f"{dir}/generators.geojson", driver="GeoJSON")
-            self.gen_sub_connections.to_file(f"{dir}/gen_to_sub.geojson", driver="GeoJSON")
+
+            if not self.gens.empty:
+                self.gens.to_file(f"{dir}/generators.geojson", driver="GeoJSON")
+                self.gen_sub_connections.to_file(f"{dir}/gen_to_sub.geojson", driver="GeoJSON")
 
     def _add_line_color(self):
         self.lines["stroke"] = "#00FF00"

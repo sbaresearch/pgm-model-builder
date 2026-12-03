@@ -13,7 +13,8 @@ def export_model(lines: gpd.GeoDataFrame, subs: gpd.GeoDataFrame, cons: gpd.GeoD
 
     for dir in destination_dirs:
         lines.to_file(f"{dir}/lines.gpkg", driver="GPKG")
-        gens.to_file(f"{dir}/generators.gpkg", driver="GPKG")
+        if not gens.empty:
+            gens.to_file(f"{dir}/generators.gpkg", driver="GPKG")
         cons.to_file(f"{dir}/consumers.gpkg", driver="GPKG")
 
         subs.to_file(f"{dir}/substations.gpkg", driver="GPKG")

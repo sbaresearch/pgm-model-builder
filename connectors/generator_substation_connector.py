@@ -4,6 +4,9 @@ from util.utils import AUSTRIA_CRS
 
 
 def connect_generator_to_substation(generators: gpd.GeoDataFrame, substations: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    if generators.empty:
+        return generators
+
     gens = generators.copy()
     subs = substations.copy()
 
