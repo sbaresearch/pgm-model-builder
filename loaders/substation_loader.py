@@ -132,6 +132,8 @@ def merge_consumer_substations(subs: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     consumer_subs_without_name = consumer_subs[consumer_subs.name.isna()]
     first_elwog_id = consumer_subs_without_name.elwog_id.apply(lambda x: x[0])
     elwog_names = elwog_subs.set_index("elwog_id").loc[first_elwog_id].name
+
+    subs["name"] = subs.name.astype(str)
     subs.loc[consumer_subs_without_name.index, "name"] = elwog_names.to_list()
 
     return subs
